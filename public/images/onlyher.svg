@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1d0f1d"/>
+      <stop offset="100%" stop-color="#0b080c"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="72%" cy="28%" r="45%">
+      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="25%" cy="75%" r="45%">
+      <stop offset="0%" stop-color="#c2a4ff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#c2a4ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#glow1)"/>
+  <rect width="800" height="450" fill="url(#glow2)"/>
+  <rect x="75" y="75" width="650" height="300" rx="22" fill="rgba(22,13,26,0.86)" stroke="rgba(244,114,182,0.3)" stroke-width="1.5"/>
+  <rect x="115" y="122" width="230" height="58" rx="18" fill="rgba(244,114,182,0.16)" stroke="rgba(244,114,182,0.35)"/>
+  <rect x="137" y="142" width="150" height="9" rx="4.5" fill="rgba(255,255,255,0.55)"/>
+  <rect x="137" y="159" width="95" height="7" rx="3.5" fill="rgba(255,255,255,0.28)"/>
+  <rect x="175" y="196" width="220" height="54" rx="18" fill="rgba(194,164,255,0.16)" stroke="rgba(194,164,255,0.35)"/>
+  <rect x="197" y="215" width="136" height="9" rx="4.5" fill="rgba(255,255,255,0.55)"/>
+  <rect x="197" y="231" width="110" height="7" rx="3.5" fill="rgba(255,255,255,0.28)"/>
+  <text x="435" y="185" fill="#f9a8d4" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="4">FULL-STACK PLATFORM</text>
+  <text x="435" y="248" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="60" font-weight="700" letter-spacing="-1">OnlyHer</text>
+  <text x="435" y="286" fill="#d1d5db" font-family="system-ui, sans-serif" font-size="16">React • TypeScript • Supabase</text>
+  <rect x="115" y="286" width="260" height="44" rx="22" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)"/>
+  <circle cx="348" cy="308" r="14" fill="#f472b6" opacity="0.85"/>
+</svg>

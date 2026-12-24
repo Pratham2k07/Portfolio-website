@@ -79,13 +79,12 @@
   height: 95%;
   left: 50%;
   transform: translateX(-50%);
-  .landing-intro {
-    top: 50%;
-    left: 55%;
-    right: auto;
-    transform: translate(-40%, -50%);
-    text-align: left;
-  }
+}
+.landing-image img {
+  height: 100%;
+  z-index: 2;
+  position: relative;
+}
 .character-rim {
   position: absolute;
   width: 400px;
@@ -109,12 +108,9 @@
   transform: translateX(-50%);
   width: 100%;
   left: 50%;
-  z-index: 2;
+  z-index: 0;
   bottom: 50px;
   pointer-events: inherit;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 .character-model::after {
   content: "";
@@ -161,19 +157,6 @@
   z-index: 3;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-}
-.landing-intro h1 {
-  font-size: clamp(32px, 7vw, 80px);
-  line-height: 1.1;
-  font-weight: 700;
-  margin: 0;
-  margin-bottom: 10px;
-  font-family: "Geist", sans-serif;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  width: 100%;
-  word-break: break-word;
-}
 }
 .landing-intro h2 {
   margin: 0;

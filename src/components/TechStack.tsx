@@ -11,20 +11,96 @@ import {
 } from "@react-three/rapier";
 
 const textureLoader = new THREE.TextureLoader();
-const imageUrls = [
-  "/images/c.png",
-  "/images/python.png",
-  "/images/javascript.webp",
-  "/images/mysql.webp",
-  "/images/cpp.png",
-  "/images/openai.png",
+
+type SkillTextureDef =
+  | { label: string; image: string }
+  | { label: string; bg: string; fg: string; sub?: string };
+
+const stackItems: SkillTextureDef[] = [
+  // Languages
+  { label: "C", image: "/images/c.png" },
+  { label: "C++", image: "/images/cpp.png" },
+  { label: "Python", image: "/images/python.png" },
+  { label: "JavaScript", image: "/images/javascript.webp" },
+  { label: "TypeScript", image: "/images/typescript.webp" },
+  { label: "HTML", bg: "#e34f26", fg: "#ffffff", sub: "5" },
+  { label: "CSS", image: "/images/css.png" },
+  // Frontend
+  { label: "React", image: "/images/react.webp" },
+  { label: "Next.js", image: "/images/next.webp" },
+  { label: "React\nNative", bg: "#20232a", fg: "#61dafb" },
+  { label: "Expo", bg: "#111115", fg: "#ffffff" },
+  { label: "Tailwind\nCSS", bg: "#0f172a", fg: "#38bdf8" },
+  // Backend / Data
+  { label: "Node.js", image: "/images/node.webp" },
+  { label: "Supabase", bg: "#1c1c1c", fg: "#3ecf8e" },
+  { label: "MySQL", image: "/images/mysql.webp" },
+  // 3D / Graphics
+  { label: "WebGL", bg: "#990000", fg: "#ffffff" },
+  { label: "Three.js", bg: "#0d0d12", fg: "#ffffff" },
+  { label: "R3F", bg: "#1b1433", fg: "#c2a4ff", sub: "3D" },
+  { label: "Blender", bg: "#ea7600", fg: "#ffffff" },
+  // Tools
+  { label: "Git", bg: "#f05032", fg: "#ffffff" },
+  { label: "GitHub", bg: "#181717", fg: "#ffffff" },
+  { label: "VS Code", bg: "#007acc", fg: "#ffffff" },
 ];
-const textures = imageUrls.map((url) => textureLoader.load(url));
+
+function createLabelTexture(label: string, bg: string, fg: string, sub?: string) {
+  const size = 512;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d")!;
+
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, size, size);
+
+  // Subtle radial highlight for glossy sphere feel
+  const grad = ctx.createRadialGradient(
+    size * 0.35,
+    size * 0.3,
+    size * 0.05,
+    size * 0.5,
+    size * 0.5,
+    size * 0.6
+  );
+  grad.addColorStop(0, "rgba(255,255,255,0.18)");
+  grad.addColorStop(1, "rgba(0,0,0,0.22)");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+
+  ctx.fillStyle = fg;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  const lines = label.split("\n");
+  if (lines.length === 1) {
+    const fontSize = label.length > 6 ? 78 : label.length > 4 ? 96 : 118;
+    ctx.font = `700 ${fontSize}px Geist, system-ui, sans-serif`;
+    ctx.fillText(label, size / 2, sub ? size / 2 - 20 : size / 2);
+    if (sub) {
+      ctx.font = "600 44px Geist, system-ui, sans-serif";
+      ctx.globalAlpha = 0.8;
+      ctx.fillText(sub, size / 2, size / 2 + 54);
+      ctx.globalAlpha = 1;
+    }
+  } else {
+    ctx.font = "700 68px Geist, system-ui, sans-serif";
+    ctx.fillText(lines[0], size / 2, size / 2 - 38);
+    ctx.fillText(lines[1], size / 2, size / 2 + 40);
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}
 
 const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
 
-const spheres = [...Array(30)].map(() => ({
-  scale: [0.7, 1, 0.8, 1, 1][Math.floor(Math.random() * 5)],
+const spheres = [...Array(Math.max(30, stackItems.length))].map((_, i) => ({
+  scale: [0.75, 1, 0.85, 1, 0.9][i % 5],
 }));
 
 type SphereProps = {
@@ -148,20 +224,33 @@ const TechStack = () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
-  const materials = useMemo(() => {
-    return textures.map(
-      (texture) =>
-        new THREE.MeshPhysicalMaterial({
-          map: texture,
-          emissive: "#ffffff",
-          emissiveMap: texture,
-          emissiveIntensity: 0.3,
-          metalness: 0.5,
-          roughness: 1,
-          clearcoat: 0.1,
-        })
-    );
+  const { materials, texturesToDispose } = useMemo(() => {
+    const texList: THREE.Texture[] = [];
+    const mats = stackItems.map((item) => {
+      const texture =
+        "image" in item
+          ? textureLoader.load(item.image)
+          : createLabelTexture(item.label, item.bg, item.fg, item.sub);
+      texList.push(texture);
+      return new THREE.MeshPhysicalMaterial({
+        map: texture,
+        emissive: "#ffffff",
+        emissiveMap: texture,
+        emissiveIntensity: 0.3,
+        metalness: 0.5,
+        roughness: 1,
+        clearcoat: 0.1,
+      });
+    });
+    return { materials: mats, texturesToDispose: texList };
   }, []);
+
+  useEffect(() => {
+    return () => {
+      texturesToDispose.forEach((tex) => tex.dispose());
+      materials.forEach((mat) => mat.dispose());
+    };
+  }, [materials, texturesToDispose]);
 
   return (
     <div className="techstack">
@@ -189,7 +278,7 @@ const TechStack = () => {
             <SphereGeo
               key={i}
               {...props}
-              material={materials[Math.floor(Math.random() * materials.length)]}
+              material={materials[i % materials.length]}
               isActive={isActive}
             />
           ))}

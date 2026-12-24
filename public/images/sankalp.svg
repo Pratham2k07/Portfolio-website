@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#120d1d"/>
+      <stop offset="100%" stop-color="#0b080c"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="70%" cy="30%" r="45%">
+      <stop offset="0%" stop-color="#c2a4ff" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#c2a4ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="25%" cy="80%" r="40%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#glow1)"/>
+  <rect width="800" height="450" fill="url(#glow2)"/>
+  <g stroke="rgba(194,164,255,0.08)" stroke-width="1">
+    <path d="M0 90h800M0 180h800M0 270h800M0 360h800"/>
+    <path d="M160 0v450M320 0v450M480 0v450M640 0v450"/>
+  </g>
+  <rect x="70" y="70" width="660" height="310" rx="20" fill="#130f1a" stroke="rgba(194,164,255,0.28)" stroke-width="1.5"/>
+  <circle cx="105" cy="100" r="6" fill="#ff5f56"/>
+  <circle cx="127" cy="100" r="6" fill="#ffbd2e"/>
+  <circle cx="149" cy="100" r="6" fill="#27c93f"/>
+  <rect x="105" y="135" width="210" height="210" rx="14" fill="rgba(194,164,255,0.06)" stroke="rgba(194,164,255,0.2)"/>
+  <circle cx="210" cy="215" r="46" fill="none" stroke="#c2a4ff" stroke-width="8" stroke-dasharray="210 80" stroke-linecap="round"/>
+  <circle cx="210" cy="215" r="28" fill="rgba(56,189,248,0.16)"/>
+  <rect x="145" y="286" width="130" height="12" rx="6" fill="rgba(255,255,255,0.25)"/>
+  <rect x="165" y="308" width="90" height="8" rx="4" fill="rgba(194,164,255,0.4)"/>
+  <text x="355" y="185" fill="#c2a4ff" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" letter-spacing="4">WEB APPLICATION</text>
+  <text x="355" y="242" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="60" font-weight="700" letter-spacing="-1">Sankalp</text>
+  <rect x="355" y="268" width="260" height="10" rx="5" fill="rgba(255,255,255,0.16)"/>
+  <rect x="355" y="288" width="190" height="10" rx="5" fill="rgba(255,255,255,0.1)"/>
+  <rect x="355" y="318" width="92" height="26" rx="13" fill="rgba(194,164,255,0.16)" stroke="rgba(194,164,255,0.4)"/>
+  <text x="401" y="335" text-anchor="middle" fill="#e9ddff" font-family="system-ui, sans-serif" font-size="12" font-weight="600">React</text>
+  <rect x="459" y="318" width="110" height="26" rx="13" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.4)"/>
+  <text x="514" y="335" text-anchor="middle" fill="#bae6fd" font-family="system-ui, sans-serif" font-size="12" font-weight="600">TypeScript</text>
+</svg>
